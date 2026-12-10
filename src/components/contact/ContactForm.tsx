@@ -250,7 +250,11 @@ export function ContactForm({ initialType = 'general' }: ContactFormProps) {
         >
           {submitting ? 'Sending…' : 'Send message'}
         </Button>
-        <p className={styles.privacy}>Your details are used only to reply to your enquiry.</p>
+        <p className={styles.privacy} aria-live="polite">
+          {submitting
+            ? 'Sending can take up to a minute — please keep this page open.'
+            : 'Your details are used only to reply to your enquiry.'}
+        </p>
       </div>
     </form>
   );
