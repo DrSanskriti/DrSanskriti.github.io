@@ -1,0 +1,27 @@
+.skipLink {
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-forest-800);
+  color: var(--color-white);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform 0.2s var(--ease);
+}
+
+.skipLink:focus {
+  color: var(--color-white);
+  transform: none;
+}
+
+.main {
+  min-height: 70vh;
+  outline: none;
+}
+
+.loading {
+  min-height: 60vh;
+}
