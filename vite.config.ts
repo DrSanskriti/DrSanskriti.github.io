@@ -4,10 +4,22 @@ import { resolve } from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 
+/** Client-side routes; keep in sync with `src/content/navigation.ts`. */
+const STATIC_ROUTES = [
+  'about',
+  'education',
+  'clinical-experience',
+  'community',
+  'beyond-academics',
+  'aspirations',
+  'consultation',
+  'contact',
+] as const;
+
 /**
- * GitHub Pages has no server-side routing. Serving a copy of index.html as
- * 404.html lets deep links such as /education load the SPA, which then
- * renders the right route on the client.
+ * GitHub Pages has no server-side routing. Each known route gets its own
+ * `<route>.html`, which Pages serves at `/<route>` with HTTP 200 (so it can be indexed),
+ * and `404.html` lets any other path load the SPA, which shows its 404 page.
  */
 function githubPagesSpaFallback(): Plugin {
   let outDir = 'dist';
@@ -18,7 +30,11 @@ function githubPagesSpaFallback(): Plugin {
       outDir = resolve(config.root, config.build.outDir);
     },
     closeBundle() {
-      copyFileSync(resolve(outDir, 'index.html'), resolve(outDir, '404.html'));
+      const index = resolve(outDir, 'index.html');
+      copyFileSync(index, resolve(outDir, '404.html'));
+      for (const route of STATIC_ROUTES) {
+        copyFileSync(index, resolve(outDir, `${route}.html`));
+      }
     },
   };
 }
