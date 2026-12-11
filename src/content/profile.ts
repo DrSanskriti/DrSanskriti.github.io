@@ -17,7 +17,7 @@ export const profile: Profile = {
   // Add when available:
   // linkedinUrl: 'https://www.linkedin.com/in/…',
   // cvUrl: '/documents/sanskriti-cv.pdf',
-  // photo: { src: '/images/sanskriti.jpg', alt: 'Portrait of Dr. Sanskriti' },
+  photo: { src: '/images/sanskriti-portrait.webp', alt: 'Portrait of Dr. Sanskriti' },
   // registrationNumber: '…',
 };
 
