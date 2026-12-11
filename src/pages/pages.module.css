@@ -197,11 +197,11 @@
   position: relative;
 }
 
+/* Opening quote mark: sits above the text on small screens, hangs in the margin on wide ones. */
 .aspirationText p:first-child::before {
   content: '“';
-  position: absolute;
-  top: -0.35em;
-  left: -0.55em;
+  display: block;
+  height: 0.5em;
   font-size: 3em;
   line-height: 1;
   color: var(--color-turmeric-500);
@@ -341,6 +341,13 @@
 }
 
 @media (min-width: 960px) {
+  .aspirationText p:first-child::before {
+    position: absolute;
+    top: -0.35em;
+    left: -0.55em;
+    height: auto;
+  }
+
   .story {
     grid-template-columns: 1.7fr 1fr;
     gap: var(--space-9);
